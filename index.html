@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convertly - A simple and powerful online image converter.">
+    <title>Convertly - Image Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">C</span>
+                Convertly
+            </a>
+
+            <nav>
+                <a href="index.html" class="nav-link active">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <span class="eyebrow">SIMPLE. FAST. FREE.</span>
+            <h1>Convert your images <span>effortlessly.</span></h1>
+            <p>
+                Convert, optimize and download your images in seconds.
+                Everything you need in one simple tool.
+            </p>
+        </section>
+
+        <section class="converter-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Image converter</h2>
+                    <p>Upload your images to get started.</p>
+                </div>
+                <span class="format-badge">PNG · JPG · WebP</span>
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.7" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 16V4"></path>
+                        <path d="m7 9 5-5 5 5"></path>
+                        <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"></path>
+                    </svg>
+                </div>
+
+                <h3>Drop your images here</h3>
+                <p>or browse files from your computer</p>
+
+                <label for="fileInput" class="browse-button">
+                    Browse files
+                </label>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept="image/png,image/jpeg,image/webp"
+                    multiple
+                >
+
+                <span class="upload-hint">
+                    PNG, JPG and WebP · Maximum 20 MB per image · 20 images
+                </span>
+            </div>
+
+            <div class="settings">
+                <div class="setting-group">
+                    <label for="formatSelect">Output format</label>
+                    <select id="formatSelect">
+                        <option value="image/png">PNG</option>
+                        <option value="image/jpeg">JPG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </div>
+
+                <div class="setting-group quality-setting" id="qualityContainer">
+                    <div class="quality-heading">
+                        <label for="qualitySlider">Image quality</label>
+                        <span id="qualityValue">85%</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="qualitySlider"
+                        min="10"
+                        max="100"
+                        value="85"
+                    >
+                    <div class="range-labels">
+                        <span>Smaller file</span>
+                        <span>Higher quality</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="queue-header">
+                <div>
+                    <h3>Your files</h3>
+                    <span id="queueCount">0 images</span>
+                </div>
+
+                <button id="clearButton" class="text-button" disabled>
+                    Clear all
+                </button>
+            </div>
+
+            <div class="file-queue" id="fileQueue">
+                <p class="empty-message">No images selected yet.</p>
+            </div>
+
+            <div class="batch-progress" id="progressContainer" hidden>
+                <div class="progress-heading">
+                    <span id="progressText">Preparing conversion...</span>
+                    <span id="progressPercentage">0%</span>
+                </div>
+
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="Batch conversion progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="progressTrack"
+                >
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="queue-actions">
+                <button id="convertAllButton" class="primary-button" disabled>
+                    Convert all images
+                </button>
+
+                <button id="downloadAllButton" class="secondary-button" disabled>
+                    Download all as ZIP
+                </button>
+            </div>
+
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+
+            <div class="limits-note">
+                <span>ⓘ</span>
+                Your images are processed locally in your browser.
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 Convertly. Simple image conversion.</p>
+        </footer>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
